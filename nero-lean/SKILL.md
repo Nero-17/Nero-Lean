@@ -13,6 +13,10 @@ Before scaling up a paper, apply the [readiness standard](references/global-rule
 
 Use the deadline for the whole project, including final acceptance. Work on stable upper-level implications and independent proofs while simplifying expensive arguments. Compare direct proofs, analytic rewrites, compact certificates and checker improvements. Preserve exact hypotheses, witnesses, and the reconstruction step. Keep strictly checkable computations when further reduction has low value. Reassess affected tasks when the route or evidence changes.
 
+## Search for easier proofs
+
+Actively look for mathematically faithful proofs that are easier to formalize, especially on costly or fragile dependencies. Compare reuse, a local rewrite and a fresh design without pricing sunk work. Consider generalization followed by specialization, elementary or analytic arguments, checked finite computation, and reuse of library results. Follow the [route comparison procedure](references/workflow.md#比较证明路线). Keep the full original scope and prove each required link back to the target. Archive superseded work for rollback. Treat automated discovery as a research direction and report which candidates were actually checked.
+
 ## Execution
 
 1. **Choose the unit of work.** Check an existing short file as a whole. Batch short goals with shared imports. For expensive chains, work backward from the main statement and forward from established lemmas. Freeze shared constructions before proving their properties.

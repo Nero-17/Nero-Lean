@@ -8,6 +8,10 @@ Nero-Lean is a portable agent skill for parallel Lean 4 formalization. It combin
 
 [形式化准入标准](nero-lean/references/global-rule.md)与[评分示例](nero-lean/references/workflow.md)用于决定哪些证明可以立即推进，哪些值得先改写，以及何时保留计算证书。全面开工要求加权分至少80且六项硬条件全部通过。评分衡量开工准备程度，论文覆盖率另计。
 
+## 主动寻找更容易形式化的证明
+
+将自动发现替代证明列为长期研发方向。遇到困难引理，按[证明路线比较方法](nero-lean/references/workflow.md#比较证明路线)评估沿用、局部替换和全新设计。已有代码可退出主线，保留可回退版本。候选须满足原命题、外部前提与覆盖要求。
+
 ## 安装与使用
 
 将仓库中的[nero-lean](nero-lean/SKILL.md)目录复制到本机技能目录。以下命令适用于使用默认技能目录的Bash环境。已有安装时请先检查本地改动。
