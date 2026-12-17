@@ -1,0 +1,38 @@
+# Nero-Lean
+
+把长证明拆成可以同时撰写、独立检查、最后接回原命题的Lean 4引理。
+
+Nero-Lean is a portable agent skill for parallel Lean 4 formalization. It combines a proof workflow with the declaration splitter from LeanPilot 4. The Python tools prepare proof tasks and assemble source files. Your Lean project performs verification.
+
+## 安装与使用
+
+将仓库中的[nero-lean](nero-lean/SKILL.md)目录复制到本机技能目录。以下命令适用于使用默认技能目录的Bash环境。已有安装时请先检查本地改动。
+
+```bash
+git clone https://github.com/Nero-17/Nero-Lean.git
+cd Nero-Lean
+mkdir -p "$HOME/.codex/skills"
+test ! -e "$HOME/.codex/skills/nero-lean" && cp -R nero-lean "$HOME/.codex/skills/"
+```
+
+加载技能后可以直接提出任务。
+
+> 用$nero-lean把这篇论文的主定理从结论往回拆。先列准确声明和直接前驱，独立撰写耗时引理，合并后逐项核对原命题、外部前提和公理。
+
+## Try the splitter
+
+Run from the repository root with Python 3.10+ and a fresh output directory. No Python packages are required. In PowerShell, assign the output of the first command to a variable or paste the printed digest into the second command.
+
+```bash
+pin=$(python nero-lean/scripts/lp4.py freeze examples/Chain.lean work)
+python nero-lean/scripts/lp4.py assemble work "$pin"
+python -B tests/test_split.py
+```
+
+Inspect `work/jobs.json` and `work/tasks/stepThree.lean`. The third proof receives the second statement as a local hypothesis. Edit only the corresponding `.body` files, then rerun assemble with the original digest. On your approved Lean host, from a compatible project, run `lake env lean work/Merged.lean` with the correct relative path. Use your project's full build and kernel checks for acceptance.
+
+## 工作原理
+
+[工程手册](nero-lean/references/workflow.md)介绍并行拆解、批量编译、缓存复用、首错处理和完整验收。对已写好的短文件，通常一次整体验算更省时。对于需要长时间撰写的串行链，可以提前证明每一步的条件形式。
+
+The splitter uses text patterns for simple declarations in trusted files. It cannot infer arbitrary Lean dependencies, run agents, or certify proofs. Keep the original source and compare the final declarations and assumptions with it. See the [supported subset](nero-lean/references/workflow.md#splitter).
