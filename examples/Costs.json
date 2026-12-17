@@ -1,0 +1,31 @@
+{
+  "pairs": [
+    {
+      "id": "illustration",
+      "baseline": {
+        "target": "demo",
+        "environment": "fixed",
+        "acceptance": "replay",
+        "status": "passed",
+        "wall_s": 9,
+        "model_tokens": 1000,
+        "cached_tokens": 300,
+        "failures": 1
+      },
+      "candidate": {
+        "target": "demo",
+        "environment": "fixed",
+        "acceptance": "replay",
+        "status": "passed",
+        "wall_s": 6,
+        "model_tokens": 700,
+        "cached_tokens": 300,
+        "failures": 0
+      }
+    }
+  ],
+  "setup": {
+    "wall_s": 10,
+    "model_tokens": 400
+  }
+}

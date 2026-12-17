@@ -4,6 +4,17 @@
 
 Nero-Lean is a portable agent skill for parallel Lean 4 formalization. It combines a proof workflow with the declaration splitter from LeanPilot 4. The Python tools prepare proof tasks and assemble source files. Your Lean project performs verification.
 
+## NeroLean 2
+
+[五项功能与可复现实验](nero-lean/references/nero2.md)覆盖共同见证与量词检查、反向依赖排序、替代证明探索、成对成本比较和Lean下游接合。用Python 3.10+从仓库根目录试跑下面的示例。示例故意交换了量词并选取了不一致的见证。
+
+```bash
+python nero-lean/scripts/nero.py examples/Shared.json --out review
+python nero-lean/scripts/cost.py examples/Costs.json
+```
+
+Review the dependency graph, isolate proof alternatives, compare matched trials and check an actual Lean application. [Quick start and limits](nero-lean/references/nero2.md).
+
 ## NeroLean FRS v1.0
 
 [形式化准入标准](nero-lean/references/global-rule.md)与[评分示例](nero-lean/references/workflow.md)用于决定哪些证明可以立即推进，哪些值得先改写，以及何时保留计算证书。全面开工要求加权分至少80且六项硬条件全部通过。评分衡量开工准备程度，论文覆盖率另计。

@@ -1,0 +1,68 @@
+{
+  "targets": [
+    "first",
+    "second"
+  ],
+  "imports": [
+    "Init"
+  ],
+  "allowed_assumptions": [],
+  "acceptance": "One witness for every input. Verify both consumers.",
+  "nodes": [
+    {
+      "id": "shared",
+      "statement": "Choose a common additive identity for every natural number",
+      "status": "open",
+      "witnesses": {
+        "unit": "common"
+      },
+      "expected_type": "∃ z : Nat, ∀ n : Nat, n + z = n",
+      "lean_type": "∀ n : Nat, ∃ z : Nat, n + z = n",
+      "provides": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "first",
+      "deps": [
+        "shared"
+      ],
+      "statement": "Apply the shared identity at 0",
+      "status": "conditional",
+      "witnesses": {
+        "unit": "common"
+      },
+      "requires": [
+        "uniform"
+      ],
+      "tags": [
+        "shared"
+      ],
+      "lean_type": "(0 : Nat) + 0 = 0",
+      "lemmas": [
+        "Nat.add_zero"
+      ]
+    },
+    {
+      "id": "second",
+      "deps": [
+        "shared"
+      ],
+      "statement": "Apply the shared identity at 1",
+      "status": "conditional",
+      "witnesses": {
+        "unit": "other"
+      },
+      "requires": [
+        "uniform"
+      ],
+      "tags": [
+        "shared"
+      ],
+      "lean_type": "(1 : Nat) + 0 = 1",
+      "lemmas": [
+        "Nat.add_zero"
+      ]
+    }
+  ]
+}

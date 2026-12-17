@@ -1,4 +1,4 @@
 interface:
   display_name: "Nero-Lean"
-  short_description: "Parallelize Lean proofs and verify merged results"
-  default_prompt: "Use $nero-lean to split this Lean proof into independent tasks and verify the merged theorem."
+  short_description: "Compare Lean proof routes and verify downstream calls"
+  default_prompt: "Use $nero-lean to check shared witnesses, compare proof routes and verify the merged Lean theorem."

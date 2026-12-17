@@ -1,0 +1,11 @@
+{
+  "imports": [
+    "Init"
+  ],
+  "theorem": "Nat.add_zero",
+  "type": "∀ n : Nat, n + 0 = n",
+  "downstream": {
+    "type": "(1 : Nat) + 0 = 1",
+    "call": "$target 1"
+  }
+}

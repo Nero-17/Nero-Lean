@@ -17,6 +17,10 @@ Use the deadline for the whole project, including final acceptance. Work on stab
 
 Actively look for mathematically faithful proofs that are easier to formalize, especially on costly or fragile dependencies. Compare reuse, a local rewrite and a fresh design without pricing sunk work. Consider generalization followed by specialization, elementary or analytic arguments, checked finite computation, and reuse of library results. Follow the [route comparison procedure](references/workflow.md#比较证明路线). Keep the full original scope and prove each required link back to the target. Archive superseded work for rollback. Treat automated discovery as a research direction and report which candidates were actually checked.
 
+## NeroLean 2 trials
+
+When a costly dependency has several feasible proofs, follow the [trial guide](references/nero2.md). Use [nero.py](scripts/nero.py) to inspect common witnesses, quantifier order and affected targets. Resolve shared choices first. Give independent writers only the reviewed public contract in fresh.txt. Test a small real application of each route on the approved host. Compare elapsed time, model usage and migration costs with [cost.py](scripts/cost.py). Check the frozen type, consumer and axioms with [join.py](scripts/join.py). Keep unresolved requirements visible and retain the baseline for rollback.
+
 ## Execution
 
 1. **Choose the unit of work.** Check an existing short file as a whole. Batch short goals with shared imports. For expensive chains, work backward from the main statement and forward from established lemmas. Freeze shared constructions before proving their properties.
