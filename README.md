@@ -17,7 +17,7 @@ Review the dependency graph, isolate proof alternatives, compare matched trials 
 
 ## NeroLean FRS v1.0
 
-[形式化准入标准](nero-lean/references/global-rule.md)与[评分示例](nero-lean/references/workflow.md)用于决定哪些证明可以立即推进，哪些值得先改写，以及何时保留计算证书。全面开工要求加权分至少80且六项硬条件全部通过。评分衡量开工准备程度，论文覆盖率另计。
+[形式化准入标准](nero-lean/references/global-rule.md)与[评分示例](nero-lean/references/workflow.md)用于决定哪些证明可以立即推进，哪些值得先改写，以及何时保留计算证书。**先优化，少量试验，达标后全面形式化。** 全面开工要求FRS下界至少80、六项硬条件全部通过、核心定义与引理声明及共同见证冻结、最难步骤用真实输入在Lean中通过一次下游调用。达标前仅在已冻结的独立分支和少量关键试验上推进Lean工作。评分衡量开工准备程度，论文覆盖率另计。
 
 ## 主动寻找更容易形式化的证明
 

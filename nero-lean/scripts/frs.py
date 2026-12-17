@@ -6,7 +6,10 @@ WEIGHTS = (20, 15, 25, 15, 15, 10)
 GATES = ("原命题", "依赖无环", "外引识别", "计算验证", "缺口登记", "可信实现路线")
 
 
-def assess(scores, gates):
+def assess(scores, gates, *, frozen="U", trial="U"):
+    """Evaluate human judgments. Missing rollout evidence defaults to unknown."""
+    if any(flag not in ("Y", "N", "U") for flag in (frozen, trial)):
+        raise ValueError("Expected Y/N/U for frozen and trial")
     if len(scores) != 6 or not re.fullmatch("[YNU]{6}", gates):
         raise ValueError("Supply six scores and six Y/N/U gate results")
     low = high = 0
@@ -18,17 +21,23 @@ def assess(scores, gates):
             raise ValueError("Require 0 <= lower <= upper <= 100")
         low += weight * nums[0]
         high += weight * nums[-1]
-    blockers = [f"{name}({flag})" for name, flag in zip(GATES, gates) if flag != "Y"]
-    if low < 6000:
-        plan = "重设计主路线并小规模试验"
-    elif low < 7000:
-        plan = "优先重构并推进稳定部分"
-    elif low < 8000 or blockers:
-        plan = "推进上层与稳定分支，优先解决难点"
-    elif low < 9000:
-        plan = "全面推进并局部优化"
+    checks = list(zip(GATES, gates))
+    checks.extend([("核心定义、声明和共同见证冻结", frozen), ("真实输入经最难步骤到下游调用", trial)])
+    blockers = [f"{name}({flag})" for name, flag in checks if flag != "Y"]
+    if low < 8000:
+        blockers.insert(0, "FRS下界不足80")
+    if not blockers:
+        plan = "全面形式化"
     else:
-        plan = "立即全面形式化"
+        if low < 6000:
+            focus = "重设计主路线"
+        elif low < 7000:
+            focus = "优先重构与压缩"
+        elif low < 8000:
+            focus = "集中解决剩余难点"
+        else:
+            focus = "补齐准入条件"
+        plan = f"{focus}，少量试验，保留独立冻结分支"
     return low / 100, high / 100, plan, blockers
 
 
@@ -36,9 +45,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scores", nargs=6, help="simplicity certificates Lean structure audit cost")
     parser.add_argument("--gates", required=True, help="target DAG inputs computation gaps route (Y/N/U)")
+    parser.add_argument("--frozen", choices=("Y", "N", "U"), type=str.upper, default="U",
+                        help="Core definitions, statements and witnesses frozen (default U)")
+    parser.add_argument("--trial", choices=("Y", "N", "U"), type=str.upper, default="U",
+                        help="Real input through hardest step to downstream use passed in Lean (default U)")
     args = parser.parse_args()
     try:
-        low, high, plan, blockers = assess(args.scores, args.gates.upper())
+        low, high, plan, blockers = assess(
+            args.scores, args.gates.upper(), frozen=args.frozen, trial=args.trial
+        )
     except ValueError as error:
         parser.error(str(error))
     print("FRS", f"{low:.2f}" if low == high else f"{low:.2f}–{high:.2f}", plan)

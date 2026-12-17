@@ -9,9 +9,16 @@ Start from the exact target. Read the source statement and existing Lean definit
 
 ## Formalization readiness (FRS v1.0)
 
-Before scaling up a paper, apply the [readiness standard](references/global-rule.md) and [scoring guide](references/workflow.md). Score six dimensions with evidence. Check all six gates separately. Only consider full rollout at 80 or above with every gate passed. Use [frs.py](scripts/frs.py) to compute the decision. This is a scheduling recommendation. Report verified coverage separately.
+**Optimize the proof first, run a few targeted trials, then scale up only when ready.** Apply the [readiness standard](references/global-rule.md) and [scoring guide](references/workflow.md). Document all six scores and six hard checks. Use [frs.py](scripts/frs.py) to evaluate the recorded judgments. Full rollout requires all of the following.
 
-Use the deadline for the whole project, including final acceptance. Work on stable upper-level implications and independent proofs while simplifying expensive arguments. Compare direct proofs, analytic rewrites, compact certificates and checker improvements. Preserve exact hypotheses, witnesses, and the reconstruction step. Keep strictly checkable computations when further reduction has low value. Reassess affected tasks when the route or evidence changes.
+- The unrounded lower bound of the weighted score is at least 80.
+- All six hard checks pass.
+- Core definitions, lemma statements and shared witnesses are frozen.
+- A Lean trial on that revision passes with real inputs through the hardest step and at least one downstream use.
+
+Treat missing evidence as unknown. Until ready, use parallel effort for mathematical simplification and alternative proofs. Limit Lean work to a few decisive trials and independent frozen branches. If a shared choice or proof route changes, pause affected downstream expansion, preserve verified work, refreeze and reassess. Track verified coverage separately.
+
+Within the authorized budget prioritize elapsed time over token savings. Plan backward from final acceptance, including trials, failed attempts, integration and replay. Keep strictly checkable computations when further simplification has little value.
 
 ## Search for easier proofs
 
