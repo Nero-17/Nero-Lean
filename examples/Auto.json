@@ -1,0 +1,31 @@
+{
+  "scope": "Synthetic example only",
+  "revision": "replace-with-frozen-revision",
+  "environment": "replace-with-environment-id",
+  "acceptance": "replace-with-checklist-id",
+  "cache": "cold",
+  "whole_scope": false,
+  "paused": true,
+  "approved_gce_sandbox": false,
+  "scores": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "gates": "UUUUUU",
+  "frozen": "U",
+  "trial": "U",
+  "trial_log": "",
+  "evidence": "",
+  "fingerprint": "",
+  "timeout_s": 90,
+  "join": "examples/Join.json",
+  "source": "examples/Chain.lean",
+  "state": "../private-state",
+  "jobs": 4,
+  "dependencies": [],
+  "closure_reviewed": false
+}

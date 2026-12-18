@@ -2,7 +2,17 @@
 
 把长证明拆成可以同时撰写、独立检查、最后接回原命题的Lean 4引理。
 
-Nero-Lean is a portable agent skill for parallel Lean 4 formalization. It combines a proof workflow with the declaration splitter from LeanPilot 4. The Python tools prepare proof tasks and assemble source files. Your Lean project performs verification.
+Nero-Lean is a portable agent skill for parallel Lean 4 formalization. It integrates proof preparation, dependency scheduling, diagnostic routing and isolated checks from four LeanPilot generations. Your Lean project performs final verification.
+
+## NeroLean 4
+
+[统一调度指南](nero-lean/references/auto.md)整合四代LeanPilot的通用工具。默认按FRS选择阶段，再按工作负载调用模板合批、快照试验、依赖调度、首错诊断、隔离试修、声明拆分与合并、替代路线或DistriLake。真实执行使用已授权的独立VPS副本和私有配置。
+
+```sh
+python -B nero-lean/scripts/auto.py examples/Auto.json
+```
+
+The default decision reads a review without starting Lean. The example stays in phase one. Use Python 3.11+ for the unified worker. Live cluster performance has not been measured.
 
 ## NeroLean 3
 

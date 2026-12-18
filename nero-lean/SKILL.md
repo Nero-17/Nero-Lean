@@ -7,6 +7,10 @@ description: Accelerate Lean 4 paper formalization, theorem decomposition, paral
 
 Start from the exact target. Read the source statement and existing Lean definitions. Record quantifiers, parameter ranges, endpoints, external theorems, the pinned environment, and which parts require original proofs.
 
+## NeroLean 4 default dispatcher
+
+Automatically use [auto.py](scripts/auto.py) for new and resumed work. Follow the [unified LeanPilot guide](references/auto.md). Maintain a private reviewed configuration. Run the decision first. In phase one restrict work to paper optimization, scoring and read-only navigation. In phase two verify the approved input and downstream use before scaling. Choose and invoke the appropriate workload without asking the user to select scripts. Preserve project-specific verification, full logs and original failures. Never run an unreviewed adapter or treat a probe as acceptance.
+
 ## Formalization readiness (FRS v1.1)
 
 **Keep proof optimization and Lean work strictly separate.** Follow the [global rule](references/global-rule.md) and [scoring guide](references/workflow.md). Use [frs.py](scripts/frs.py) with evidence for the whole requested scope.
