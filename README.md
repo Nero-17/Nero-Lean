@@ -4,6 +4,18 @@
 
 Nero-Lean is a portable agent skill for parallel Lean 4 formalization. It combines a proof workflow with the declaration splitter from LeanPilot 4. The Python tools prepare proof tasks and assemble source files. Your Lean project performs verification.
 
+## NeroLean 3
+
+[分布式构建与内核回放研究](nero-lean/references/cluster.md)提供DistriLake实验适配器。可离线估算关键路径与分片重复量。真实构建需在受信私网的独立副本预装指定版本。分片工具规划依赖闭包并核对回执，内核检查由项目验证器执行，保留完整终验。
+
+```bash
+python nero-lean/scripts/cluster.py plan examples/Cluster.dlake --shards 2
+```
+
+## NeroLean FRS v1.1
+
+[准入标准](nero-lean/references/global-rule.md)与[评分示例](nero-lean/references/workflow.md)严格分两阶段。第一阶段只优化纸面证明、评审与查阅已有证据。全文FRS未取整下界至少80、六项硬条件全部通过、核心定义与引理声明及共同见证冻结后才进入第二阶段。先用真实输入验算最难步骤及一次下游调用，通过后才扩大并行或开展集群实测。
+
 ## NeroLean 2
 
 [五项功能与可复现实验](nero-lean/references/nero2.md)覆盖共同见证与量词检查、反向依赖排序、替代证明探索、成对成本比较和Lean下游接合。用Python 3.10+从仓库根目录试跑下面的示例。示例故意交换了量词并选取了不一致的见证。
@@ -14,10 +26,6 @@ python nero-lean/scripts/cost.py examples/Costs.json
 ```
 
 Review the dependency graph, isolate proof alternatives, compare matched trials and check an actual Lean application. [Quick start and limits](nero-lean/references/nero2.md).
-
-## NeroLean FRS v1.0
-
-[形式化准入标准](nero-lean/references/global-rule.md)与[评分示例](nero-lean/references/workflow.md)用于决定哪些证明可以立即推进，哪些值得先改写，以及何时保留计算证书。**先优化，少量试验，达标后全面形式化。** 全面开工要求FRS下界至少80、六项硬条件全部通过、核心定义与引理声明及共同见证冻结、最难步骤用真实输入在Lean中通过一次下游调用。达标前仅在已冻结的独立分支和少量关键试验上推进Lean工作。评分衡量开工准备程度，论文覆盖率另计。
 
 ## 主动寻找更容易形式化的证明
 
@@ -38,7 +46,7 @@ test ! -e "$HOME/.codex/skills/nero-lean" && cp -R nero-lean "$HOME/.codex/skill
 
 > 用$nero-lean把这篇论文的主定理从结论往回拆。先列准确声明和直接前驱，独立撰写耗时引理，合并后逐项核对原命题、外部前提和公理。
 
-## Try the splitter
+## Try the splitter (phase two only)
 
 Run from the repository root with Python 3.10+ and a fresh output directory. No Python packages are required. In PowerShell, assign the output of the first command to a variable or paste the printed digest into the second command.
 

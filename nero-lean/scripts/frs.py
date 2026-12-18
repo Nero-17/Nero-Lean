@@ -1,4 +1,4 @@
-"""NeroLean FRS v1.0 — scheduling guidance for a human-assessed paper."""
+"""NeroLean FRS v1.1 — scheduling guidance for a human-assessed paper."""
 import argparse
 import re
 
@@ -28,6 +28,8 @@ def assess(scores, gates, *, frozen="U", trial="U"):
         blockers.insert(0, "FRS下界不足80")
     if not blockers:
         plan = "全面形式化"
+    elif low >= 8000 and gates == "YYYYYY" and frozen == "Y":
+        plan = "第二阶段，仅限Lean关键验算与修复，贯通下游后再批量并行"
     else:
         if low < 6000:
             focus = "重设计主路线"
@@ -37,7 +39,8 @@ def assess(scores, gates, *, frozen="U", trial="U"):
             focus = "集中解决剩余难点"
         else:
             focus = "补齐准入条件"
-        plan = f"{focus}，少量试验，保留独立冻结分支"
+        blockers = [item for item in blockers if not item.startswith("真实输入")]
+        plan = f"第一阶段，仅纸面优化，{focus}，禁止所有Lean工作"
     return low / 100, high / 100, plan, blockers
 
 

@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "has_costs": true,
+  "modules": {"P.Base": [], "P.Left": ["P.Base"], "P.Right": ["P.Base"]},
+  "costs": {"P.Base": 2, "P.Left": 5, "P.Right": 3},
+  "bundles": {}
+}

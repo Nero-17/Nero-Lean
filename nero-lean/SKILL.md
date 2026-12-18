@@ -7,16 +7,12 @@ description: Accelerate Lean 4 paper formalization, theorem decomposition, paral
 
 Start from the exact target. Read the source statement and existing Lean definitions. Record quantifiers, parameter ranges, endpoints, external theorems, the pinned environment, and which parts require original proofs.
 
-## Formalization readiness (FRS v1.0)
+## Formalization readiness (FRS v1.1)
 
-**Optimize the proof first, run a few targeted trials, then scale up only when ready.** Apply the [readiness standard](references/global-rule.md) and [scoring guide](references/workflow.md). Document all six scores and six hard checks. Use [frs.py](scripts/frs.py) to evaluate the recorded judgments. Full rollout requires all of the following.
+**Keep proof optimization and Lean work strictly separate.** Follow the [global rule](references/global-rule.md) and [scoring guide](references/workflow.md). Use [frs.py](scripts/frs.py) with evidence for the whole requested scope.
 
-- The unrounded lower bound of the weighted score is at least 80.
-- All six hard checks pass.
-- Core definitions, lemma statements and shared witnesses are frozen.
-- A Lean trial on that revision passes with real inputs through the hardest step and at least one downstream use.
-
-Treat missing evidence as unknown. Until ready, use parallel effort for mathematical simplification and alternative proofs. Limit Lean work to a few decisive trials and independent frozen branches. If a shared choice or proof route changes, pause affected downstream expansion, preserve verified work, refreeze and reassess. Track verified coverage separately.
+1. Improve the mathematical argument on paper. Review existing sources and logs read-only. No new Lean code, probes, builds, replay, or dispatch, even on independent frozen branches. Stop resubmission and preserve existing results. Enter phase two only with an unrounded whole-paper FRS lower bound of at least 80, six passing hard checks and frozen definitions, statements and shared witnesses on paper. Unknowns block entry.
+2. Begin Lean with a real input through the hardest step and a downstream use. Scale only after this check passes on the frozen revision. If the route or shared interface needs redesign or readiness lapses, stop all Lean work before returning to phase one. Reassess before resuming. Track coverage separately.
 
 Within the authorized budget prioritize elapsed time over token savings. Plan backward from final acceptance, including trials, failed attempts, integration and replay. Keep strictly checkable computations when further simplification has little value.
 
@@ -24,7 +20,11 @@ Within the authorized budget prioritize elapsed time over token savings. Plan ba
 
 Actively look for mathematically faithful proofs that are easier to formalize, especially on costly or fragile dependencies. Compare reuse, a local rewrite and a fresh design without pricing sunk work. Consider generalization followed by specialization, elementary or analytic arguments, checked finite computation, and reuse of library results. Follow the [route comparison procedure](references/workflow.md#比较证明路线). Keep the full original scope and prove each required link back to the target. Archive superseded work for rollback. Treat automated discovery as a research direction and report which candidates were actually checked.
 
-## NeroLean 2 trials
+## NeroLean 3 distributed builds
+
+Read the [DistriLake and replay guide](references/cluster.md) before using [cluster.py](scripts/cluster.py). Use synthetic offline planning in phase one. After the phase two downstream check, use isolated approved GCE peers only. Require matching sources and complete scope. Shard receipts track reported coverage only. Preserve full project replay and all final audits.
+
+## NeroLean 2 trials (phase two only)
 
 When a costly dependency has several feasible proofs, follow the [trial guide](references/nero2.md). Use [nero.py](scripts/nero.py) to inspect common witnesses, quantifier order and affected targets. Resolve shared choices first. Give independent writers only the reviewed public contract in fresh.txt. Test a small real application of each route on the approved host. Compare elapsed time, model usage and migration costs with [cost.py](scripts/cost.py). Check the frozen type, consumer and axioms with [join.py](scripts/join.py). Keep unresolved requirements visible and retain the baseline for rollback.
 
