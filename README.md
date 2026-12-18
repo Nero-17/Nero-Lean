@@ -4,6 +4,8 @@
 
 Nero-Lean is a portable agent skill for parallel Lean 4 formalization. It integrates proof preparation, dependency scheduling, diagnostic routing and isolated checks from four LeanPilot generations. Your Lean project performs final verification.
 
+**默认时限为连续48小时。** 每篇论文或独立定理从首次优化或改写证明开始计时，沿用原证明时从首次形式化准备开始，直到全部验收通过。各智能体自主分配两阶段用时，共享同一截止时刻。用户另定时限时按用户要求执行。详见[全局规则第6i条](nero-lean/references/global-rule.md)。
+
 ## NeroLean 5
 
 统一入口自动安排常驻Lean Beam候选检查、公开接口缓存、证明耗时分析与简化、跨论文私有检索、关键路径排序和故障分流。参见[运行条件和配置](nero-lean/references/auto.md)。升级后重新审阅输入指纹，旧缓存保持隔离。参见[两题连续修改短测](BENCHMARK-V5.md)。
