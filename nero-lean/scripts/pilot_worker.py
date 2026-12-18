@@ -1,4 +1,4 @@
-"""NeroLean 4 private probe worker. No formal acceptance flags."""
+"""NeroLean 5 private probe worker. No formal acceptance flags."""
 from concurrent.futures import ThreadPoolExecutor
 from graphlib import TopologicalSorter
 from pathlib import Path
@@ -11,6 +11,7 @@ import subprocess
 import tempfile
 import time
 
+import strategy
 import pilot_tools as tools
 import pilot_index as index
 from cluster import require, sha, read
@@ -71,6 +72,7 @@ class Worker:
                 type(self.timeout) is int and 1<=self.timeout<=86400, "bad limits")
         self.pool = ThreadPoolExecutor(max_workers=self.jobs)
         self.rows = []
+        self.plans = []
 
     def check(self, folder, name, source, seconds=None, flags=(), axioms=None, tag="main"):
         file = Path(*name.split(".")).with_suffix(".lean")
@@ -102,11 +104,16 @@ class Worker:
 
     def diagnose(self, name, source, log, row, folder, axioms=None):
         diag = tools.extract(log)
-        kind = tools.route(log,diag)
+        kind = strategy.category(row,log)
         detail = tools.diagnostics(log) if not diag else f"{diag[0]}:{diag[1]} "+' '.join(diag[2:])
         key = tools.digest(str((self.spec["environment"],name,kind,detail)))
         times, same = tools.seen(self.db,key,tools.digest(source))
         row.update(route=kind, first=detail[:800], repeats=times)
+        if self.spec.get("knowledge_db"):
+            row["hints"]=strategy.hints(self.spec,detail)
+        if kind in ("memory","storage","integrity"):
+            row["next"]={"memory":"reduce parallelism","storage":"repair workspace","integrity":"review source"}[kind]
+            return
         if same or times>=3:
             row["next"]="decompose or revise context"
             return
@@ -155,6 +162,20 @@ class Worker:
                     isinstance(deps,list) and set(deps)<=set(graph), "module or dependency")
         topo = TopologicalSorter(graph)
         topo.prepare()
+        times={}
+        for name in graph:
+            path=self.state/(tools.digest(salt+name)+".time")
+            if path.exists():
+                times[name]=read(path)
+        rank=strategy.priorities(graph,times)
+        public=strategy.isolated(self.spec,sources)
+        plan=dict(priority=rank,interface=public,order=[])
+        self.plans.append(plan)
+        def output_key(name):
+            return strategy.dependency_key(artifacts(folder,name),keys[name],public,
+                                           [(d,keys[d]) for d in graph[name]])
+        import heapq
+        ready=[]
         status, keys, pending = {}, {}, {}
         from concurrent.futures import wait, FIRST_COMPLETED
         def task(name, key, seconds):
@@ -176,6 +197,10 @@ class Worker:
         failures=[]
         while topo.is_active():
             for name in topo.get_ready():
+                heapq.heappush(ready,(-rank[name],name))
+            while ready and len(pending)<self.jobs:
+                _,name=heapq.heappop(ready)
+                plan["order"].append(name)
                 if not all(status[d] for d in graph[name]):
                     status[name]=False
                     self.rows.append(dict(module=name,blocked=True,ok=False))
@@ -185,7 +210,7 @@ class Worker:
                 keys[name]=key
                 cache=self.state/key
                 if name not in targets and not self.spec.get("complete") and restore(cache,folder,name):
-                    keys[name]=tools.digest(key+str(sorted((x.name,index.digest(x)) for x in artifacts(folder,name))))
+                    keys[name]=output_key(name)
                     status[name]=True
                     self.rows.append(dict(module=name,cached=True,ok=True,key=key))
                     topo.done(name)
@@ -199,7 +224,7 @@ class Worker:
                     row,log=f.result()
                     status[name]=row["ok"]
                     if row["ok"]:
-                        keys[name]=tools.digest(keys[name]+str(sorted((x.name,index.digest(x)) for x in artifacts(folder,name))))
+                        keys[name]=output_key(name)
                     if not row["ok"]:
                         failures.append((name,log,row))
                     topo.done(name)

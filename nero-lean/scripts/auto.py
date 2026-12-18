@@ -1,4 +1,4 @@
-"""NeroLean 4 unified entry. Defaults to a read-only decision."""
+"""NeroLean 5 unified entry. Defaults to a read-only decision."""
 import argparse
 import json
 import os
@@ -10,6 +10,8 @@ import sys
 import time
 
 import cluster
+import resident
+import strategy
 from cluster import require, read, sha
 import frs
 import join
@@ -46,7 +48,9 @@ def files(s, action):
 def pin(s, action):
     inputs = [(str(p.resolve()),index.digest(p)) for p in files(s,action)]
     return sha(json.dumps([action,inputs,s.get("deps"),s.get("options"),s.get("target"),s.get("dependencies"),s.get("contract"),s["revision"],
-                           s["environment"],s["scope"],s["acceptance"]],sort_keys=True).encode())
+                           s["environment"],s["scope"],s["acceptance"],{k:s.get(k) for k in (
+                           "proof_trials","resident","sessions","public_only","closure_reviewed",
+                           "knowledge_db","jobs","split","cache_salt")} ],sort_keys=True).encode())
 
 
 def host():
@@ -129,7 +133,12 @@ def execute(w,action,salt):
             else:
                 save(w.out/"contract.json",dict(contract=frozen,source=tools.digest(source)))
                 return None
-        return w.batch({"Full":source},{"Full":[]},w.out/"tree",salt,{"Full"})
+        candidate=resident.optimize(w,source)
+        ok=w.batch({"Full":candidate},{"Full":[]},w.out/"tree",salt,{"Full"})
+        if not ok and candidate!=source:
+            w.plans.append(dict(fallback="combined edit failed",tree="original"))
+            return w.batch({"Full":source},{"Full":[]},w.out/"original",salt,{"Full"})
+        return ok
     spec,tasks,merged=lp4.assemble(Path(s["batch"]),s["contract"])
     require(tasks and "Merged" not in tasks,"invalid task set")
     independent=w.batch(tasks,{k:[] for k in tasks},w.out/"tasks",salt+s["contract"],set())
@@ -180,7 +189,7 @@ def dispatch(s,out):
         pending=state/"pending"
         pending.write_text(str(out),encoding="utf8")
         before=snapshot()
-        salt=tools.digest(json.dumps([before,env["LEAN_PATH"],s["environment"],s.get("cache_salt"),generation.read_text(encoding="ascii"),"v4"]))
+        salt=tools.digest(json.dumps([before,env["LEAN_PATH"],s["environment"],s.get("cache_salt"),generation.read_text(encoding="ascii"),"v5"]))
         worker=Worker(s,out,state,lean,env)
         bodies=sorted(Path(s["batch"]).glob("*.body")) if action=="batch" else []
         versions=[index.digest(p) for p in bodies]
@@ -189,10 +198,21 @@ def dispatch(s,out):
             result=execute(worker,action,salt)
             require(before==snapshot() and versions==[index.digest(p) for p in bodies] and
                     pin(s,action)==s["fingerprint"],"inputs changed during probe")
+            if result and s.get("knowledge_db"):
+                entries=[]
+                for r in worker.rows:
+                    if r.get("tag")=="main" and r["ok"]:
+                        path=Path(r["log"]).with_suffix(".txt")
+                        if path.parent.parent.parent.name in ("tree","full","original"):
+                            entries.append((r["module"],path.read_text(encoding="utf8")))
+                strategy.remember(s,entries)
             pending.unlink()
             ok=result
         finally:
             worker.pool.shutdown()
+            hot=sorted((dict(module=r["module"],seconds=r["seconds"],tag=r["tag"])
+                        for r in worker.rows if "seconds" in r),key=lambda r:-r["seconds"])[:10]
+            save(out/"profile.json",dict(plans=worker.plans,slowest=hot))
             report=dict(probe_ok=ok, full_acceptance_required=True, action=action, salt=salt,
                         wall_seconds=time.monotonic()-start, attempts=worker.rows,
                         failed_attempts=sum(not x["ok"] for x in worker.rows),
@@ -263,6 +283,8 @@ def main():
     if args.worker:
         return stream(args.review,args.worker)
     if args.find:
+        for hit in strategy.hints(s,args.find):
+            print(json.dumps(hit,ensure_ascii=False))
         print(index.lookup(s["libraries"],args.find,s["index_db"],args.budget,args.body,args.module))
     elif args.impact:
         print(json.dumps(index.impact(s["deps"],args.impact,args.to)))

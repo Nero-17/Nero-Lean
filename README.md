@@ -4,6 +4,10 @@
 
 Nero-Lean is a portable agent skill for parallel Lean 4 formalization. It integrates proof preparation, dependency scheduling, diagnostic routing and isolated checks from four LeanPilot generations. Your Lean project performs final verification.
 
+## NeroLean 5
+
+统一入口自动安排常驻Lean Beam候选检查、公开接口缓存、证明耗时分析与简化、跨论文私有检索、关键路径排序和故障分流。参见[运行条件和配置](nero-lean/references/auto.md)。升级后重新审阅输入指纹，旧缓存保持隔离。参见[两题连续修改短测](BENCHMARK-V5.md)。
+
 ## NeroLean 4
 
 [统一调度指南](nero-lean/references/auto.md)整合四代LeanPilot的通用工具。默认按FRS选择阶段，再按工作负载调用模板合批、快照试验、依赖调度、首错诊断、隔离试修、声明拆分与合并、替代路线或DistriLake。真实执行使用已授权的独立VPS副本和私有配置。

@@ -1,4 +1,19 @@
-# NeroLean 4统一调度
+# NeroLean 5统一调度
+
+## 第五版的自动选择
+
+保留四代接口。升级时重新生成并复核输入指纹。新参数写在私有配置顶层。负责人在共享范围内为不同论文配置同一个knowledge_db，按工作量设置proof_trials和sessions。示例片段仅说明字段。
+
+```json
+{"sessions":2,"proof_trials":{"exampleName":["by rfl","by assumption"]},"knowledge_db":"../shared-private/hints.db","public_only":false}
+```
+
+1. source进入短文件流程后，单行具名定理的简单by exact自动试直接项。proof_trials可为多个单行声明列出已审阅的替换体。Lean Beam须与工具链一致且在PATH上。每次运行最多启动min(jobs,sessions,候选组数)个独立会话，默认sessions为2，按组复用。缺失或异常时保留原证明，resident设为false关闭。临时文件只在独占项目中创建。所有源码、配置、候选与环境须受信，正则检查无沙箱能力。
+2. modules仅在原生module、普通公开依赖、完整dependencies及closure_reviewed、public_only同时满足时，允许忽略.olean.private变化。负责人核准所有隐式依赖、宏和导入方式。哈希包括公开产物、IR和传递输入。遇复杂语法回退完整键，终点强制重编。complete为true禁用缓存。终验总是全量。
+3. profile.json记录耗时最高的十次检查、调度顺序和回退。候选按通过且文本最短选择，耗时只作分析。冷编译组合失败时另编original目录的原稿。以report.json各次检查为准，warm首条含启动开销。默认tree和original均须走项目正式验收。
+4. knowledge_db使用现有私有目录下的SQLite文件。省略该字段关闭共享。只收成功整组探测中实际编译的主文件单行声明与出处，缓存命中不重复收录。--find和失败诊断自动查同环境其他论文，结果只供定位。跨机器须由负责人维护同一受信范围的同步，避免共享可写网络盘。
+5. 历史耗时按最长剩余依赖链排序，首次每节点按1估算。内存、存储和完整性失败暂停该节点试修，其他错误沿用首错定位与限时试修。完整日志与筛选结果留在私有目录。
+
 
 进入项目先读[FRS规则](global-rule.md)。以下命令从仓库根目录示范，安装后可把脚本路径换成技能目录的绝对路径。控制器用Python 3.11+。只接收受信项目负责人审阅的配置、源码、模型适配器和构建脚本。所有实际Lean操作限已授权Google Cloud Linux VPS的独占副本。保留原验收程序。
 
