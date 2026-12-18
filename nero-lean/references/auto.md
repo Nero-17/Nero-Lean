@@ -1,6 +1,29 @@
-# NeroLean 5统一调度
+# NeroLean 6统一调度
 
 调度前按[第6i条](global-rule.md)核对任务表的起点、截止时刻与终验预留。默认连续48小时覆盖纸面改写至全部终验。各智能体在同一截止时刻内自主调整两阶段用时，严格遵守FRS准入。续派、重启和退回第一阶段均沿用原计时。
+
+## 第六版模型流水线
+
+执行[第6j条](global-rule.md)。沿用下文评审、指纹、独立Google Cloud副本和下游门槛。模型与模板配置均保存在私有目录。下列JSON片段合入已评审的配置，替换为实际可信路径。不得在仓库中写入令牌。只有具备相应授权的环境才可使用适配器。
+
+```json
+{
+  "templates": ["/private/a", "/private/b"],
+  "approved_adapter": true,
+  "models": {
+    "fast": ["/private/fast-worker"],
+    "strong": ["/private/strong-worker"]
+  },
+  "batch_size": 4, "model_jobs": 1, "jobs": 4,
+  "session_turns": 8, "model_timeout_s": 180, "repairs": 1
+}
+```
+
+1. 每个目录按下文准备job.json、template.txt和short.txt。job.json增加goal字段，放带{{目标名}}的冻结声明。short.txt只含获准共享的定义和前驱签名，完全相同的文本按同档合批。模型只收到固定任务规则、proof_rules、short.txt、hint和goal。项目责任人须保留全部适用约束，核对模板和声明一致。每个模板为独立验算与修复单元，建议一个目标一份模板。完整模板留给验算器。
+2. 普通目标默认先试内置策略，也可指定受信candidate。hard为true的难题默认直接调用strong，未配置strong则使用fast。try_local可显式覆盖是否先试策略。已通过项退出模型队列。用历史记录确定难度和是否值得试策略，若模型相同且背景相同，优先合批。batch_size限制单次模板数。model_jobs控制模型并发，jobs控制验算并发。每个模型结果返回后立即送验。
+3. models的每项是绝对路径开头的命令数组。使用UTF-8 JSONL，逐行接收tier、prompt、reset，逐行刷新返回answer与usage。answer沿用@@名称格式，usage含input_tokens、output_tokens及可选cached_input_tokens，缓存已计入输入。缺用量时总量为null。每个工作线程按档复用进程，达到session_turns后轮换，每次调度结束关闭。默认每次重置对话。仅限同一可信上下文、后端支持时设置reuse_context为true。独立盲测始终重置。
+4. 可选桥接器[model_cli.py](../scripts/model_cli.py)的命令数组形如["/usr/bin/python3","/private/model_cli.py","/private/codex"]，可附加--model和已授权型号。桥接进程常驻，每次另起只读临时会话。它不复用模型历史，仍会产生客户端的固定上下文开销。适配器超时应短于外层限时。只读CLI不能替代隔离。仅使用经批准的账号、工作目录和工具配置。没有授权适配器时省略models并保留原请求流程。models与answer、adapter、edits、auto_tactics互斥。
+5. 无效的独立simp或dsimp行可按首错行号移除后复验。其他错误仅回传失败模板、局部证明和诊断，repairs限制每个失败模板追加调用次数。查看flow.jsonl、answer.txt、profile.json、report.json和验算日志。池内秒数含排队，有重叠时不可相加。适配器异常时查原服务用量，禁止按零填充。候选通过后必须接回真实前驱并完成原项目全部终验。
 
 ## 第五版的自动选择
 

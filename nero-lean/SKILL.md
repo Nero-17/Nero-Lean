@@ -11,7 +11,11 @@ Start from the exact target. Read the source statement and existing Lean definit
 
 Apply [rule 6i](references/global-rule.md) to each paper or standalone theorem. Unless the user specifies another limit, allow 48 consecutive hours from the first proof optimization or rewrite (first formalization preparation if unchanged) through full acceptance. Record the start, deadline and final verification reserve in the task ledger. All agents share that deadline and independently adjust phase budgets while respecting the strict FRS gate. Include queues, retries, integration and replay. Never reset the clock on handoff, restart or redesign. Report projected overruns immediately, replan within budget and report verified scope, gaps and extra time needed at expiry. Preserve every acceptance check.
 
-## NeroLean 5 default dispatcher
+## NeroLean 6 default model pipeline
+
+Apply [rule 6j](references/global-rule.md) and the [model pipeline guide](references/auto.md) automatically for new and resumed work. After admission and downstream verification, use scripts/auto.py with reviewed templates and approved models. Try inexpensive deterministic proofs, group compatible targets, route difficult or failed goals to the stronger tier when available, overlap generation with isolated checks and repair only failed targets. Keep each private worker pool bounded to one review. Never forward project history or credentials. Retain actual usage, failed attempts and full final verification. Prefer a simpler batch when it consistently finishes earlier.
+
+## Inherited V5 capabilities
 
 Apply [the V5 rule](references/global-rule.md) automatically. Maintain one private knowledge_db per approved sharing boundary. Inspect historical timings, prepare proof_trials for repeated edits and enable public_only only after verifying the entire module boundary. Inspect profile.json, report.json and the actual selected tree before integration. Never send hints to an external service automatically.
 

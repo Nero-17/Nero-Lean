@@ -1,4 +1,4 @@
-"""NeroLean 5 unified entry. Defaults to a read-only decision."""
+"""NeroLean 6 unified entry. Defaults to a read-only decision."""
 import argparse
 import json
 import os
@@ -39,7 +39,10 @@ def files(s, action):
     if action=="modules":
         return [Path(x) for x in s["modules"].values()]
     if action=="templates":
-        return [Path(x)/n for x in s[action] for n in ("job.json","template.txt")]
+        names = ["job.json","template.txt"]
+        if s.get("models"):
+            names.append("short.txt")
+        return [Path(x)/n for x in s[action] for n in names]
     if action=="batch":
         return [Path(s[action])/"freeze.json"]
     return [Path(s["join" if action=="downstream" else action])]
@@ -50,7 +53,9 @@ def pin(s, action):
     return sha(json.dumps([action,inputs,s.get("deps"),s.get("options"),s.get("target"),s.get("dependencies"),s.get("contract"),s["revision"],
                            s["environment"],s["scope"],s["acceptance"],{k:s.get(k) for k in (
                            "proof_trials","resident","sessions","public_only","closure_reviewed",
-                           "knowledge_db","jobs","split","cache_salt")} ],sort_keys=True).encode())
+                           "knowledge_db","jobs","split","cache_salt","models","approved_adapter",
+                           "proof_rules","batch_size","model_jobs","repairs","session_turns",
+                           "model_timeout_s","reuse_context","answer","adapter","edits","auto_tactics")} ],sort_keys=True).encode())
 
 
 def host():
@@ -101,6 +106,11 @@ def execute(w,action,salt):
         return w.batch(sources,graph,w.out/"tree",salt,sinks)
     if action=="templates":
         jobs=list(map(Path,s[action]))
+        if s.get("models"):
+            import flow
+            require(not any(s.get(k) for k in ("answer","edits","adapter","auto_tactics")),
+                    "choose a single template provider")
+            return flow.execute(w,jobs)
         context=s.get("context","short")
         require(context in ("short","full"),"context")
         prompt="\n\n".join(tools.prompt(d,context) for d in jobs)+"\nReturn @@name followed by each proof body on the next line."
@@ -216,7 +226,7 @@ def dispatch(s,out):
             report=dict(probe_ok=ok, full_acceptance_required=True, action=action, salt=salt,
                         wall_seconds=time.monotonic()-start, attempts=worker.rows,
                         failed_attempts=sum(not x["ok"] for x in worker.rows),
-                        text_usage=measure(worker.rows,s),model_tokens=s.get("measured_model_tokens"))
+                        text_usage=measure(worker.rows,s),model_tokens=worker.spec.get("measured_model_tokens"))
             save(out/"report.json",report)
             print(json.dumps({k:v for k,v in report.items() if k!="attempts"}))
             for row in worker.rows:
