@@ -1,0 +1,4 @@
+interface:
+  display_name: "NeroLean"
+  short_description: "Plan LeanMap dependencies, schedule proof work and audit results"
+  default_prompt: "Use $nero-lean to assess the paper, freeze its LeanMap, then schedule and verify admitted tasks."

@@ -1,0 +1,143 @@
+{
+  "paper": {
+    "project": "Demo",
+    "owner": "manager",
+    "merger": "merger",
+    "workers": 2,
+    "slots": 1,
+    "host": "approved-host",
+    "version": "replace-with-frozen-revision",
+    "verifier": "verifier",
+    "sections": [
+      {
+        "id": "proof",
+        "subsections": [
+          {
+            "id": "bounds",
+            "results": [
+              {
+                "id": "bound",
+                "source": "Demo §1",
+                "work": [
+                  {
+                    "id": "left",
+                    "task": "prove left",
+                    "target": "True",
+                    "hints": "Use the frozen hypotheses",
+                    "inputs": "P : Prop",
+                    "output": "work/left.lean",
+                    "acceptance": "strict audit",
+                    "deps": [],
+                    "seconds": 40,
+                    "uses": [
+                      "domain"
+                    ],
+                    "contract": {
+                      "module": "Left",
+                      "targets": [
+                        "left"
+                      ],
+                      "frozen_types": {
+                        "left": "True"
+                      },
+                      "witnesses": {}
+                    }
+                  },
+                  {
+                    "id": "right",
+                    "task": "prove right",
+                    "target": "True",
+                    "hints": "Use the frozen hypotheses",
+                    "inputs": "P : Prop",
+                    "output": "work/right.lean",
+                    "acceptance": "strict audit",
+                    "deps": [],
+                    "seconds": 25,
+                    "uses": [
+                      "domain"
+                    ],
+                    "contract": {
+                      "module": "Right",
+                      "targets": [
+                        "right"
+                      ],
+                      "frozen_types": {
+                        "right": "True"
+                      },
+                      "witnesses": {}
+                    }
+                  },
+                  {
+                    "id": "combine",
+                    "task": "prove combine",
+                    "target": "True",
+                    "hints": "Use the frozen hypotheses",
+                    "inputs": "P : Prop",
+                    "output": "work/combine.lean",
+                    "acceptance": "strict audit",
+                    "deps": [
+                      "left",
+                      "right"
+                    ],
+                    "seconds": 15,
+                    "uses": [
+                      "domain"
+                    ],
+                    "contract": {
+                      "module": "Combine",
+                      "targets": [
+                        "combine"
+                      ],
+                      "frozen_types": {
+                        "combine": "True"
+                      },
+                      "witnesses": {}
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "review": {
+    "scope": "Synthetic example only",
+    "revision": "replace-with-frozen-revision",
+    "environment": "replace-with-environment-id",
+    "acceptance": "replace-with-checklist-id",
+    "cache": "cold",
+    "whole_scope": false,
+    "paused": true,
+    "approved_gce_sandbox": false,
+    "scores": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "gates": "UUUUUU",
+    "frozen": "U",
+    "trial": "U",
+    "trial_log": "",
+    "evidence": "",
+    "fingerprint": "",
+    "timeout_s": 90,
+    "join": "Examples/Join.json",
+    "state": "../private-state",
+    "jobs": 4,
+    "dependencies": [],
+    "closure_reviewed": false
+  },
+  "knowledge": {
+    "domain": {
+      "text": "P : Prop",
+      "version": "1",
+      "scope": "Demo",
+      "source": "§1"
+    }
+  }
+}

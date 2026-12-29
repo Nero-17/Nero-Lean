@@ -1,0 +1,124 @@
+{
+  "General/G1-FRS": [
+    "frs",
+    "routes"
+  ],
+  "General/G2-Decomposition": [
+    "splitter"
+  ],
+  "General/G3-LeanMap": [
+    "outline_map",
+    "dependency_graph",
+    "nero"
+  ],
+  "General/G4-Organization": [
+    "org_ledger",
+    "partitions"
+  ],
+  "General/G5-Integration": [
+    "assembly_plan",
+    "join"
+  ],
+  "General/G6-Admission": [
+    "intake_guard",
+    "packet_preflight"
+  ],
+  "Speed/Architecture/S1-Parallelization": [
+    "flow"
+  ],
+  "Speed/Architecture/S2-CriticalPath": [
+    "critical_path"
+  ],
+  "Speed/Architecture/S3-TaskPool": [
+    "pool",
+    "native_ledger",
+    "handoff_api",
+    "parallel_team",
+    "queue_store",
+    "supply_plan"
+  ],
+  "Speed/Architecture/S5-Reinforcement": [
+    "redistribute",
+    "reinforce_team"
+  ],
+  "Speed/Engineering/S4-Incremental": [
+    "source_index",
+    "resident"
+  ],
+  "Speed/Engineering/S6-Verification": [
+    "cluster",
+    "batch_lanes",
+    "lite_lane",
+    "remote_consumer",
+    "lanes"
+  ],
+  "Economy/Architecture/E1-Context": [
+    "task_packet",
+    "packed_context",
+    "prefill_context"
+  ],
+  "Economy/Architecture/E2-Batching": [
+    "batch_worker",
+    "context_worker",
+    "repair_worker",
+    "strategy_worker"
+  ],
+  "Economy/Architecture/E5-Knowledge": [
+    "hint_library",
+    "search"
+  ],
+  "Economy/Engineering/E3-Automation": [
+    "observe_feed",
+    "repair_feed",
+    "queue_publisher",
+    "queue_service",
+    "storage_check"
+  ],
+  "Economy/Engineering/E4-Repair": [
+    "classification",
+    "feedback_router",
+    "proof_tools"
+  ],
+  "Economy/Engineering/E6-ModelRouting": [
+    "batch_routing",
+    "context_route",
+    "strategy_selector",
+    "strategy",
+    "proof_worker",
+    "model_cli"
+  ],
+  "Core/Scheduler": [
+    "auto",
+    "queue_cli",
+    "dataflow",
+    "task_graph",
+    "queue_watch",
+    "team_monitor",
+    "review_api",
+    "writer_api",
+    "lite",
+    "workflow"
+  ],
+  "Core/ConsensusPool": [
+    "harvest_adapter",
+    "review_dashboard",
+    "knowledge"
+  ],
+  "Core/Verification": [
+    "strict_check",
+    "writer_engine",
+    "batch_receipts"
+  ],
+  "Core/Audit": [
+    "audit",
+    "receipt_check",
+    "receipt_replay",
+    "recheck_paths",
+    "timeout_report",
+    "wait_roots"
+  ],
+  "Benchmarks": [
+    "cost",
+    "comparison"
+  ]
+}

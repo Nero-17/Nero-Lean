@@ -2,7 +2,7 @@
 
 [返回架构总览](ARCHITECTURE.md) · [示例任务图](ARCHITECTURE.md#example) · [终验](#acceptance)
 
-以下模板可复制到项目自己的工作记录中。字段描述协作约定，现有命令行工具的输入格式见[调度指南](nero-lean/references/auto.md)。
+以下模板可复制到项目自己的工作记录中。字段描述协作约定，现有命令行工具的输入格式见[调度指南](USAGE.md)。
 
 ## 1. 固定范围与准入
 

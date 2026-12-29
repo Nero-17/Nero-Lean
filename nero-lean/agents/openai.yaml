@@ -1,4 +1,0 @@
-interface:
-  display_name: "Nero-Lean"
-  short_description: "Compare Lean proof routes and verify downstream calls"
-  default_prompt: "Use $nero-lean to check shared witnesses, compare proof routes and verify the merged Lean theorem."
