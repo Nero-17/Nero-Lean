@@ -2,6 +2,20 @@
 
 把长证明拆成可以同时撰写、独立检查、最后接回原命题的Lean 4引理。
 
+## NeroLean整体架构
+
+**先设计数学结构，再沿同一张LeanMap安排并行工作与知识复用。**
+
+|模块|主要设计|执行重点|
+|---|---|---|
+|[General · 通用方法](ARCHITECTURE.md#general)|数学结构设计、按图分工、逐层拼接|FRS准入、接口检查、难点验证|
+|[Speed · 时间优化](ARCHITECTURE.md#speed)|关键路径、共享题库、提前接合|增量编译、独立验算槽、故障隔离|
+|[Economy · Token优化](ARCHITECTURE.md#economy)|共识池、按题取材、同类合批|自动分流、局部返修、缓存复用|
+
+[完整架构与18条方法](ARCHITECTURE.md) · [从两条估计到主定理的实例](ARCHITECTURE.md#example) · [项目模板与验收清单](PLAYBOOK.md)
+
+架构文档描述整套工作方法。下方按版本列出本仓库已发布的工具及其使用条件。
+
 Nero-Lean is a portable agent skill for parallel Lean 4 formalization. It integrates proof preparation, dependency scheduling, diagnostic routing and isolated checks from four LeanPilot generations. Your Lean project performs final verification.
 
 **默认时限为连续48小时。** 每篇论文或独立定理从首次优化或改写证明开始计时，沿用原证明时从首次形式化准备开始，直到全部验收通过。各智能体自主分配两阶段用时，共享同一截止时刻。用户另定时限时按用户要求执行。详见[全局规则第6i条](nero-lean/references/global-rule.md)。
